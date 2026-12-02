@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=20mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\title{Minimal Recurrences for Fixed-Deficit Rook Numbers\\on Four Cyclic Diagonals}
+\author{}
+\date{2 December 2026}
+\begin{document}
+\begin{center}
+{\Large\bfseries Minimal Recurrences for Fixed-Deficit Rook Numbers\\on Four Cyclic Diagonals\par}
+\vspace{0.45em}{\small 2 December 2026}
+\end{center}
+\begin{abstract}
+On a cyclic board with four consecutive diagonals, the number of ways to place \(n-d\) nonattacking rooks has minimal eventual recurrence order \(7d+4\) for every fixed \(d\ge0\). An eight-state transfer matrix gives the exact pole orders of its ordinary generating function. The case \(d=1\) gives the formula proposed for OEIS A005777 in 2016.
+\end{abstract}
+
+\section{The board and its transfer matrix}
+For \(n\ge1\), index both rows and columns by \(\mathbb Z/n\mathbb Z\), allowing positions \((i,i+j)\) with \(0\le j\le3\). Positions that coincide modulo \(n\) count once. Let \(a_d(n)\) count placements of \(n-d\) nonattacking rooks, with \(a_d(n)=0\) if \(d>n\). Equivalently, this is the matching count in the corresponding bipartite graph with \(d\) uncovered vertices on either side. Write \(F_d(x)=\sum_{n\ge1} a_d(n)x^n\).
+
+\begin{theorem}
+The reduced denominator of \(F_d(x)\), normalized to have constant term one, is
+\[
+ (1-x)^{d+1}(1-x-x^2-x^3)^{2d+1}.
+\]
+In particular \(a_d(n)\) has minimal eventual homogeneous constant-coefficient recurrence order \(7d+4\) over \(\mathbb Q\).
+\end{theorem}
+
+Before row \(i\) is processed on the infinite periodic lift, a mask \(m\in\{0,\ldots,7\}\) records which of columns \(i,i+1,i+2\) are already occupied. No previous row can occupy column \(i+3\). To construct \(A\), begin with an \(8\times8\) zero matrix. For every \(j\in\{0,1,2,3\}\) for which bit \(j\) of \(m\) is zero, add one to entry \(A_{m,\lfloor(m+2^j)/2\rfloor}\). Let \(D_{m,t}\) be one for \(t=\lfloor m/2\rfloor\) and zero otherwise.
+
+\begin{lemma}
+For \(n\ge4\), \(\displaystyle a_d(n)=[u^d]\tr\bigl((A+uD)^n\bigr)\).
+\end{lemma}
+\begin{proof}
+The circular board placement has a unique offset for every occupied row because \(n\ge4\). Its period-\(n\) lift defines a closed labelled transition sequence whose start is fixed at row zero. An empty row contributes \(u\). Conversely, repeat a closed transition sequence periodically. After three transitions every bit present in the initial mask has shifted out, so every current bit records exactly a choice from the preceding rows. The availability check forbids duplicate columns in the lifted configuration. Periodicity then forbids duplicate columns modulo \(n\), since colliding choices can be translated by a suitable multiple of \(n\). This reconstruction is inverse to reading the offsets.
+\end{proof}
+
+\section{The poles at fixed deficit}
+Put \(T=1-x-x^2-x^3\), \(B=x^5+x^4+4x^3-x-1\), and \(M=A+uD\). Laplace expansion of the preceding matrix gives
+\[
+ H=\det(I-xM)=(1-x)^2T^2-x(x-1)B u+x^4u^2 .
+\]
+The companion Lean file independently checks the integer coefficients of the expansion. Jacobi's determinant formula gives
+\[
+ \sum_{n\ge1} x^n\tr M^n=-x\frac{\partial_x H}{H}.
+\]
+This transfer series can differ from the board series only through degrees \(1,2,3\). For \(d=0\) the expression is the logarithmic derivative of \((1-x)^2T^2\), multiplied by \(-x\). Both factors have simple zeros, with \(T(1)=-2\), so the reduced denominator is \((1-x)T\).
+
+For \(d\ge1\) put \(H_0=(1-x)^2T^2\), \(b=-x(x-1)B/H_0\), \(c=x^4/H_0\), and \(L_d=[u^d]\log(1+bu+cu^2)\). Up to a polynomial, \(F_d=-x L_d'\). The formal logarithm here is expanded in \(u\), so \(L_d\) is a finite rational expression.
+
+The cubic \(T\) is irreducible over \(\mathbb Q\) by the rational root test and has simple roots in characteristic zero. It is relatively prime to \(B\), since \(B\bmod(-T)=-2x^2-4x+2\). At any root of \(T\), both \(b\) and \(c\) have pole order two. The term \((-1)^{d+1}b^d/d\) in \(L_d\) has order \(2d\), whereas each use of \(cu^2\) reduces the number of factors and hence gives order at most \(2d-2\). The derivative increases the pole order to \(2d+1\) and the root is nonzero.
+
+At \(x=1\), put \(h=x-1\). Then \(hb\longrightarrow -1\) and \(h^2c\longrightarrow 1/4\). By finite coefficient extraction,
+\[
+ \lim_{h\to0}h^d L_d
+ =[v^d]\log(1-v+v^2/4)
+ =[v^d]2\log(1-v/2)=-\frac{2}{d2^d}.
+\]
+The derivative therefore has a pole of order \(d+1\) here. These are all possible finite poles. Clearing the resulting denominator gives an eventual recurrence. Conversely, the reversed characteristic polynomial of any eventual recurrence times \(F_d\) must be a polynomial, so it must be divisible by the reduced denominator. This proves the theorem.
+
+\section{The first subdiagonal}
+For \(d=1\) the transfer series is \(-xb'(x)\), with first three coefficients \(1,8,33\). For \(n=1,2,3\) the ordinary board is full. Choosing the unused row and column and permuting the other columns gives \(n^2(n-1)!\), namely \(1,4,18\). Thus
+\[
+ F_1=-xb'(x)-4x^2-15x^3
+ =x+4x^2-15x^3+\frac{x^3N(x)}{(1-x)^2 T(x)^3},
+\]
+where
+\begin{align*}
+ N(x)={}&33-69x+16x^2-14x^3+82x^4-8x^5\\
+        &{}-20x^6-38x^7+9x^8+9x^9+8x^{10}.
+\end{align*}
+This is the conjecture of V. Kote\v{s}ovec recorded on 27 August 2016. Whitehead proved a bivariate generating function for all rook polynomials of this board and studied the leading diagonal; the displayed formula is therefore also a specialization of earlier general machinery. Zeilberger later gave an automated approach to discordant permutations. The argument above determines and proves the minimal pole orders on every fixed subdiagonal.
+
+\paragraph{Verification.} The Python script reconstructs both matrices from the offsets, checks the determinant and the \(d=1\) formula symbolically, and compares all deficits against direct board enumeration for \(4\le n\le10\). Lean 4.33.1 checks the signed determinant expansion through the kernel, with \texttt{propext} as its only reported axiom. The combinatorial bijection and the pole argument are proved in the text.
+
+\begin{thebibliography}{9}
+\bibitem{Whitehead} E. G. Whitehead, Jr., \emph{Four-discordant permutations}, J. Austral. Math. Soc. Ser. A \textbf{28} (1979), 369--377. \href{https://doi.org/10.1017/S1446788700012337}{doi:10.1017/S1446788700012337}.
+\bibitem{Zeilberger} D. Zeilberger, \emph{Automatic Enumeration of Generalized M\'enage Numbers}. \href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/menages.html}{Author's paper and computational material}.
+\bibitem{OEIS} OEIS Foundation, \href{https://oeis.org/A005777}{A005777} and \href{https://oeis.org/A259985}{A259985}.
+\end{thebibliography}
+\end{document}
