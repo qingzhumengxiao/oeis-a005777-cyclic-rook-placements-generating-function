@@ -1,0 +1,4 @@
+Lean 4.33.1; mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Statement: lefttosolve2/open-math-agents PR 111761, Git blob 30d1d97f46534521fe0b4f5e87ce1570ec247f5e.
+Proof: proofs/oeis-a005777.lean. Official static lint passed. Local statement, proof and audit compilation each exited 0.
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
